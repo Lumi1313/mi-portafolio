@@ -1,0 +1,95 @@
+<div class="portfolio-container">
+  <header class="portfolio-header">
+    <h1>Portafolio de Proyectos</h1>
+    <p>Explora mis proyectos desarrollados con sus evidencias técnicas, código y demostraciones.</p>
+  </header>
+
+  <!-- Pestañas (Tabs) de Filtrado -->
+  <div class="tabs-container">
+    <button 
+      class="tab-btn" 
+      [class.active]="selectedCategory() === 'Todos'"
+      (click)="selectCategory('Todos')">
+      Todos
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="selectedCategory() === 'Web App'"
+      (click)="selectCategory('Web App')">
+      Web Apps
+    </button>
+    <button 
+      class="tab-btn" 
+      [class.active]="selectedCategory() === 'Mobile / Web'"
+      (click)="selectCategory('Mobile / Web')">
+      Mobile / Web
+    </button>
+  </div>
+
+  <!-- Lista de Tarjetas de Proyectos con Acordeón -->
+  <div class="projects-grid">
+    @for (project of filteredProjects(); track project.id) {
+      <div class="project-card">
+        <div class="card-header">
+          <span class="category-tag">{{ project.category }}</span>
+          <h2>{{ project.title }}</h2>
+          <p>{{ project.description }}</p>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn-primary" (click)="openCarousel(project)">
+            🖼️ Ver Imágenes (Slider)
+          </button>
+          <button class="btn-secondary" (click)="toggleAccordion(project.id)">
+            {{ expandedAccordion() === project.id ? '🔼 Ocultar Detalle' : '🔽 Ver Código y Detalles' }}
+          </button>
+        </div>
+
+        <!-- Acordeón Desplegable -->
+        @if (expandedAccordion() === project.id) {
+          <div class="accordion-content">
+            <div class="tech-stack">
+              <strong>Tecnologías utilizadas:</strong>
+              <div class="tags-list">
+                @for (tech of project.technologies; track tech) {
+                  <span class="tech-chip">{{ tech }}</span>
+                }
+              </div>
+            </div>
+
+            <div class="code-evidence">
+              <strong>Muestra de Código:</strong>
+              <pre><code>{{ project.codeSnippet }}</code></pre>
+            </div>
+
+            <div class="repo-link">
+              <a [href]="project.repoUrl" target="_blank" rel="noopener noreferrer">
+                🔗 Ver Repositorio en GitHub
+              </a>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <!-- Modal Carrusel / Slider de Galería de Imágenes -->
+  @if (activeProject(); as proj) {
+    <div class="modal-overlay" (click)="closeCarousel()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <button class="close-btn" (click)="closeCarousel()">✕</button>
+        <h3>{{ proj.title }} - Evidencias</h3>
+        
+        <div class="carousel-wrapper">
+          <button class="carousel-nav prev" (click)="prevImage()">❮</button>
+          <img [src]="proj.images[currentImageIndex()]" [alt]="proj.title" class="carousel-img" />
+          <button class="carousel-nav next" (click)="nextImage()">❯</button>
+        </div>
+
+        <div class="carousel-counter">
+          Imagen {{ currentImageIndex() + 1 }} de {{ proj.images.length }}
+        </div>
+      </div>
+    </div>
+  }
+</div>

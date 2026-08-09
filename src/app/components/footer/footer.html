@@ -1,0 +1,16 @@
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-info">
+      <p>&copy; {{ currentYear }} Portafolio Profesional. Todos los derechos reservados.</p>
+      @if (currentUser(); as user) {
+        <small class="session-badge">Sesión activa como: {{ user.email }}</small>
+      }
+    </div>
+
+    <div class="footer-socials">
+      <a href="https://github.com/Lumi1313" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://www.linkedin.com/in/juan-sampayo-967911300/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="juandisampayo@gmail.com">Contacto</a>
+    </div>
+  </div>
+</footer>

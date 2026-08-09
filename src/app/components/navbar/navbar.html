@@ -1,0 +1,21 @@
+<header class="navbar">
+  <div class="nav-brand">
+    <a routerLink="/portfolio">
+      <span class="logo-icon">⚡</span> Portafolio Personal
+    </a>
+  </div>
+
+  <nav class="nav-links">
+    @if (currentUser(); as user) {
+      <a routerLink="/portfolio" routerLinkActive="active">Proyectos</a>
+      <a routerLink="/dashboard" routerLinkActive="active">Estadísticas</a>
+
+      <div class="user-profile">
+        <span class="welcome-msg">Hola, <strong>{{ user.username }}</strong></span>
+        <button class="btn-logout" (click)="logout()">Cerrar Sesión</button>
+      </div>
+    } @else {
+      <a routerLink="/auth" class="btn-login">Iniciar Sesión</a>
+    }
+  </nav>
+</header>
